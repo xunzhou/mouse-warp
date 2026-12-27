@@ -10,11 +10,13 @@ It imports that checkout's real main loop, uses its renderer and X11 connections
 and supplies deterministic synthetic input. All warps/focus actions are disabled,
 the window is forced offscreen, and native cursor hide/show calls are suppressed.
 It does not change the running service, move the user's pointer, or modify config.
+Results omit local checkout paths; record the tested revision separately when
+comparing versions.
 
-## November 6, 2026: keep Python
+## November 6, 2026: frame scheduling
 
 The baseline was `0594e3d`; candidate `15cf1fe` adds adaptive frame scheduling,
-frame reuse, and native pixel conversion. Both ran on this desktop's X.Org
+frame reuse, and native pixel conversion. Both ran on the same X.Org
 12101025 server, without a compositor, using Pillow 13.0.0, the same 48px
 Capitaine arrow, and maximum enlargement 5×. There were two controlled 9-second
 runs per version, ordered candidate/baseline/baseline/candidate. Each repeated
@@ -37,7 +39,6 @@ Ranges below describe the two runs, not pooled percentiles:
 The dominant baseline problem is the 40ms sleep after work, not an inability to
 render in Python within a 16.7ms budget. Scheduling and pixel-conversion fixes
 substantially improve cadence and reduce CPU despite submitting more frames.
-No additional rewrite or dependency change is justified by these measurements.
 
 This does **not** measure input-to-photon latency, vsync, or visible tearing. The
 response metric assigns each synthetic input event to the first XSync-completed
@@ -47,13 +48,7 @@ X server work, during a mostly active workload; it is not idle daemon usage.
 The two short runs do not establish long-term tail latency. One candidate gap
 was 26.92ms; the harness cannot distinguish scheduling delay from server delay.
 
-Remaining priorities: visually verify on the actual display, then only investigate
-persistent stutter if it remains. Compositor-free binary transparency is a separate
-appearance limitation that a language rewrite would not resolve.
-
 Raw measurements: [2026-11-06-xorg.json](results/2026-11-06-xorg.json).
-The candidate remains behind the existing visual-review gate; this benchmark
-does not approve or deploy it.
 
 ## Fractional-scaling polish
 

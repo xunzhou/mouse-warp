@@ -2,7 +2,7 @@
 # Reload with: kill -SIGHUP $(pgrep -f mouse-warp)
 
 [general]
-poll_interval = 0.04 # Main loop interval in seconds (40ms; raised from 20ms to halve idle CPU ~0.8%→~0.4% of a core). Lower toward 0.02 if Ctrl-accel/edge-wrap feels steppy.
+poll_interval = 0.04 # Main loop interval in seconds; lower for faster response at higher CPU cost.
 
 # Edge Wrapping
 # Cursor teleports to opposite edge when hitting screen boundaries
@@ -84,10 +84,10 @@ enabled = true
 appearance = "theme"  # Original theme artwork; alternatives: "vector", "captured"
 blink = true         # Two full-cursor color flips at peak size
 scale = 5.0          # Maximum magnification (greater than 1, at most 6)
-window = 0.5         # Seconds allowed for the gesture
-reversals = 4        # Direction changes on either axis
-min_stroke = 36      # Ignore smaller jitter (pixels)
-min_distance = 240   # Gesture travel required; each stroke contributes at most 72 pixels
+window = 0.5 # Seconds allowed for the gesture
+reversals = 4 # Direction changes on either axis
+min_stroke = 36 # Ignore smaller jitter (pixels)
+min_distance = 240 # Gesture travel required; each stroke contributes at most 72 pixels
 max_jump = 500       # Treat larger per-sample jumps as teleports
 hold = 0.7          # Seconds to stay enlarged after the last shake
 growth_time = 1.2   # Active shaking seconds to reach maximum enlargement

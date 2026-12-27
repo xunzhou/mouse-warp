@@ -9,7 +9,6 @@
   "runs": {
     "baseline": [
       {
-        "repo": "/data/proj/mouse-warp",
         "wall_seconds": 9.021,
         "cpu_seconds": 0.377,
         "cpu_percent_one_core": 4.18,
@@ -40,7 +39,6 @@
         "frame_gaps_over_25ms": 168
       },
       {
-        "repo": "/data/proj/mouse-warp",
         "wall_seconds": 9.034,
         "cpu_seconds": 0.391,
         "cpu_percent_one_core": 4.33,
@@ -73,7 +71,6 @@
     ],
     "candidate": [
       {
-        "repo": "/data/proj/mouse-warp/.worktrees/06-service-shake-status",
         "wall_seconds": 9.032,
         "cpu_seconds": 0.265,
         "cpu_percent_one_core": 2.94,
@@ -104,7 +101,6 @@
         "frame_gaps_over_25ms": 0
       },
       {
-        "repo": "/data/proj/mouse-warp/.worktrees/06-service-shake-status",
         "wall_seconds": 9.015,
         "cpu_seconds": 0.268,
         "cpu_percent_one_core": 2.97,

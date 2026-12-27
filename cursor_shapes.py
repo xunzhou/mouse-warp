@@ -111,7 +111,7 @@ def latest_cursor_name(display, on_event=None):
 
 
 def cursor_style(resources):
-    """Read the X resources published by Catppuccin's cursor hook.
+    """Read Xcursor theme and size from X resources.
 
     Return nominal size and vector fill color. Unknown themes retain the
     high-contrast black/white default; explicit sizes are bounded for rendering.

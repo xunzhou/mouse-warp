@@ -118,7 +118,7 @@ for previous, current in zip(records, records[1:]):
             # Input is paused for the final 1.5 seconds of each cycle.
             if (seq*.01) % 4.5 <= 3:
                 responses.append((current[0]-seq*.01)*1000)
-result = {'repo': str(args.repo), 'wall_seconds': round(elapsed, 3),
+result = {'wall_seconds': round(elapsed, 3),
           'cpu_seconds': round(cpu, 3), 'cpu_percent_one_core': round(cpu/elapsed*100, 2),
           'cursor_theme': module.magnifier.cursor_theme,
           'cursor_size': module.magnifier.cursor_size, 'cursor_name': 'left_ptr',
